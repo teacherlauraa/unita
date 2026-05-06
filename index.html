@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEZIONE FRAZIONI - STRANGER THINGS EDITION</title>
+    <style>
+        /* TEMA SOTTOSOPRA */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; 
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #050505; /* NERO PROFONDO */
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* SFONDO CON EFFETTO NEBBIA/SOTTOSOPRA */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(40,0,0,0.4) 0%, rgba(0,0,0,1) 80%);
+            z-index: -1;
+        }
+
+        .container {
+            width: 98vw;
+            height: 98vh;
+            background: rgba(20, 20, 20, 0.9);
+            border: 3px solid #e11a22; /* ROSSO STRANGER THINGS */
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            box-sizing: border-box;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px #e11a22;
+        }
+
+        header {
+            flex: 0 0 auto;
+            text-align: center;
+            border-bottom: 2px solid #e11a22;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+        }
+
+        h1 { 
+            margin: 5px 0; 
+            color: #e11a22; 
+            font-size: 3rem; 
+            letter-spacing: 5px;
+            text-shadow: 2px 2px 10px #ff0000;
+        }
+
+        .istruzioni { 
+            margin: 2px 0; 
+            color: #cccccc; 
+            font-size: 1.2rem; 
+            letter-spacing: 2px;
+        }
+
+        /* AREA VIDEO */
+        .video-wrapper {
+            flex: 1 1 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: inset 0 0 50px rgba(225, 26, 34, 0.2);
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: sepia(20%) contrast(110%);
+        }
+
+        /* AREA QUIZ STRANGER THINGS */
+        #quiz-window {
+            display: none; 
+            flex: 1 1 auto;
+            background: #0a0a0a;
+            border-radius: 10px;
+            padding: 10px;
+            border: 4px solid #e11a22;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: inset 0 0 30px #e11a22;
+        }
+
+        .question-box {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .question-box.active {
+            display: flex;
+        }
+
+        .domanda-testo {
+            font-size: 2.5rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-align: center;
+            max-width: 90%;
+            text-shadow: 0 0 10px #ffffff;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 85%;
+            max-width: 900px;
+        }
+
+        .option-btn {
+            padding: 25px;
+            font-size: 1.8rem;
+            background: transparent;
+            border: 3px solid #e11a22;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #e11a22;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+        }
+
+        .option-btn:hover {
+            background: #e11a22;
+            color: white;
+            box-shadow: 0 0 20px #e11a22;
+        }
+
+        /* FEEDBACK COLORI */
+        .correct {
+            background-color: #27ae60 !important;
+            color: white !important;
+            border-color: #2ecc71 !important;
+            box-shadow: 0 0 30px #27ae60;
+        }
+
+        .wrong {
+            background-color: #7a0000 !important;
+            color: white !important;
+            border-color: #ff0000 !important;
+            box-shadow: 0 0 30px #ff0000;
+        }
+
+        #final-score {
+            text-align: center;
+            font-size: 4rem;
+            color: #e11a22;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff0000;
+        }
+
+        .progress { 
+            font-size: 1.5rem; 
+            color: #666; 
+            letter-spacing: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>LE FRAZIONI</h1>
+        <p class="istruzioni">GUARDA IL VIDEO E FAI GLI ESERCIZI</p>
+    </header>
+
+    <div class="video-wrapper" id="video-area">
+        <video id="myVideo" controls>
+            <source src="Frazioni.mp4" type="video/mp4">
+            IL TUO BROWSER NON SUPPORTA IL VIDEO.
+        </video>
+    </div>
+
+    <div id="quiz-window">
+        <div id="quiz-content" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-around;">
+            <div class="progress">DOMANDA <span id="q-num">1</span> DI 3</div>
+            
+            <div class="question-box active" id="step1">
+                <p class="domanda-testo">1. QUALE NUMERO INDICA IN QUANTE PARTI UGUALI È DIVISO L'INTERO?</p>
+                <div class="options-container">
+                    <button class="option-btn" onclick="handleChoice(this, 1, true)">IL DENOMINATORE (SOTTO)</button>
+                    <button class="option-btn" onclick="handleChoice(this, 1, false)">IL NUMERATORE (SOPRA)</button>
+                </div>
+            </div>
+
+            <div class="question-box" id="step2">
+                <p class="domanda-testo">2. CHE COS'È L'UNITÀ FRAZIONARIA?</p>
+                <div class="options-container">
+                    <button class="option-btn" onclick="handleChoice(this, 2, true)">UNA DELLE PARTI UGUALI (ES. 1/5)</button>
+                    <button class="option-btn" onclick="handleChoice(this, 2, false)">L'INTERO TUTTO COLORATO</button>
+                </div>
+            </div>
+
+            <div class="question-box" id="step3">
+                <p class="domanda-testo">3. SE COLORIAMO 3 PARTI DI UNA FIGURA, IL NUMERO 3 È:</p>
+                <div class="options-container">
+                    <button class="option-btn" onclick="handleChoice(this, 3, true)">IL NUMERATORE</button>
+                    <button class="option-btn" onclick="handleChoice(this, 3, false)">IL DENOMINATORE</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="final-score" style="display: none;"></div>
+    </div>
+</div>
+
+<script>
+    const video = document.getElementById('myVideo');
+    const videoArea = document.getElementById('video-area');
+    const quizWindow = document.getElementById('quiz-window');
+    let score = 0;
+    let canClick = true;
+
+    video.onended = function() {
+        videoArea.style.display = 'none';
+        quizWindow.style.display = 'flex';
+    };
+
+    function handleChoice(btn, current, isCorrect) {
+        if (!canClick) return;
+        canClick = false;
+
+        if (isCorrect) {
+            btn.classList.add('correct');
+            score++;
+        } else {
+            btn.classList.add('wrong');
+        }
+
+        setTimeout(() => {
+            nextQuestion(current);
+            canClick = true;
+        }, 1200);
+    }
+
+    function nextQuestion(current) {
+        document.getElementById('step' + current).classList.remove('active');
+        
+        if(current < 3) {
+            let next = current + 1;
+            document.getElementById('step' + next).classList.add('active');
+            document.getElementById('q-num').innerText = next;
+        } else {
+            document.getElementById('quiz-content').style.display = 'none';
+            const res = document.getElementById('final-score');
+            res.style.display = 'block';
+            res.innerHTML = "FINE ESERCIZI! 🎉<br>PUNTEGGIO: " + score + " SU 3";
+        }
+    }
+</script>
+
+</body>
+</html>
